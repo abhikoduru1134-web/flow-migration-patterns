@@ -1,5 +1,9 @@
 # Flow Migration Patterns
 
+![Salesforce DX](https://img.shields.io/badge/Salesforce%20DX-00A1E0?logo=salesforce&logoColor=white) ![Flow](https://img.shields.io/badge/Flow-0176D3) ![Apex](https://img.shields.io/badge/Apex-0176D3) ![Tests: 1 class, 2 methods](https://img.shields.io/badge/tests-1%20class%20%7C%202%20methods-success)
+
+[![Deploy to Salesforce](https://raw.githubusercontent.com/afawcett/githubsfdeploy/master/deploy.png)](https://githubsfdeploy.herokuapp.com/?owner=abhikoduru1134-web&repo=flow-migration-patterns)
+
 Workflow Rules / Process Builder → Flow migration examples with a Business Analyst sign-off template. Field and stage names are generic so you can map them to your org.
 
 ## Problem
@@ -18,6 +22,16 @@ force-app/main/default/
 docs/
   before-after.md         Side-by-side conversion notes
   migration-template.md   BA sign-off template (copy per automation)
+```
+
+```mermaid
+flowchart TD
+    A[Legacy Workflow or Process Builder] --> B[Document intent and sign-off]
+    B --> C{Same-record field update?}
+    C -->|Yes| D[Before-save Flow]
+    C -->|No| E[After-save Flow]
+    E --> F[Alert or create related record]
+    D --> G[FlowInvocableHelper if needed]
 ```
 
 ## Decisions
