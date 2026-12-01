@@ -1,6 +1,6 @@
 # Flow Migration Patterns
 
-Workflow Rules / Process Builder → Flow migration examples with a Business Analyst sign-off template. Sanitized portfolio code — all field/stage names are generic. No client automation logic is included.
+Workflow Rules / Process Builder → Flow migration examples with a Business Analyst sign-off template. Field and stage names are generic so you can map them to your org.
 
 ## Problem
 Salesforce retired Workflow Rules and Process Builder. Orgs that lift-and-shift without documenting intent end up with Flows nobody can maintain — and subtle behavior changes (timing, recursion, bulk handling) that surface as production incidents. Migration needs before/after pairs plus sign-off, not just rebuilt logic.
@@ -39,5 +39,3 @@ sf apex run test --target-org <your-sandbox> --code-coverage --result-format hum
 ```
 Apex helper is unit-tested. Flows are tested manually in Flow Builder Debug + sandbox bulk loads (no Apex test can prove Flow behavior). Test cases per Flow are listed in `docs/before-after.md`.
 
-## Resume pattern shown (genericized)
-Enterprise migration off Workflow Rules/Process Builder: documented existing logic for BA sign-off, rebuilt with before-triggered Flows for field updates and after-triggered Flows for alerts/record creation. All criteria, stages, and messages have been genericized.
